@@ -8,16 +8,16 @@ pipeline {
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Build') {
             steps {
-                bat 'docker build -t my-website .'
+                sh 'docker build -t my-website .'
             }
         }
 
-        stage('Deploy') {
+        stage('Run') {
             steps {
-                bat 'docker rm -f my-website || exit 0'
-                bat 'docker run -d --name my-website -p 8080:80 my-website'
+                sh 'docker rm -f my-website || true'
+                sh 'docker run -d --name my-website -p 8081:80 my-website'
             }
         }
     }
